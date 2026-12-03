@@ -1,4 +1,9 @@
-class Product:
+from src.base_product import BaseProduct
+
+from src.mixins import PrintCreationMixin
+
+
+class Product(PrintCreationMixin, BaseProduct):
     """Класс товары"""
 
     name: str
@@ -6,12 +11,9 @@ class Product:
     price: float
     quantity: int
 
-    def __init__(self, name, description, price, quantity):
-        """Метод для инициализации экземпляра класса"""
-        self.name = name
-        self.description = description
-        self.__price = price
-        self.quantity = quantity
+    def __init__(self, name: str, description: str,
+                 price: float, quantity: int):
+        super().__init__(name, description, price, quantity)
 
     def __str__(self):
         """Возвращает строку с товаром"""
@@ -42,27 +44,6 @@ class Product:
 
         return product_list
 
-    # Геттер для получения цены
-    @property
-    def price(self):
-        return self.__price
-
-    # Сеттер для проверки на положительное значение новой цены
-    @price.setter
-    def price(self, value):
-        if value <= 0:
-            print("Цена не должна быть нулевая или отрицательная")
-        elif value < self.__price:
-            message = (
-                'Цена ниже начальной. Введите "y" для согласия '
-                'понизить цену или "n" для отмены: '
-            )
-            answer = input(message)
-            if answer != "y":
-                return
-            self.__price = value
-        else:
-            self.__price = value
 
     def __add__(self, other):
         """Складывает общую стоимость товаров одного класса"""
