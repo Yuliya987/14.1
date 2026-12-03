@@ -4,11 +4,11 @@ from abc import ABC, abstractmethod
 class BaseProduct(ABC):
     """Базовый абстрактный класс товаров."""
     def __init__(
-            self,
-            name: str,
-            description: str,
-            price: float,
-            quantity: int
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int
     ) -> None:
         self.name = name
         self.description = description
@@ -24,11 +24,15 @@ class BaseProduct(ABC):
         return self._price
 
     @price.setter
-    def price(self, new_price: float) -> None:
-        if new_price <= 0:
+    def price(self, value: float) -> None:
+        if value <= 0:
             print("Цена не должна быть нулевая или отрицательная")
-            return
-        self._price = new_price
+        elif value < getattr(self, "_price", value):
+            answer = input("Понизить цену? (да/нет): ")
+            if answer.lower() == "y":
+                self._price = value
+        else:
+            self._price = value
 
     @abstractmethod
     def __str__(self) -> str:
