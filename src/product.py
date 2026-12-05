@@ -44,7 +44,6 @@ class Product(PrintCreationMixin, BaseProduct):
 
         return product_list
 
-
     def __add__(self, other):
         """Складывает общую стоимость товаров одного класса"""
         if type(self) is not type(other):

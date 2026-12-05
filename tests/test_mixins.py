@@ -7,6 +7,7 @@ def test_creation_prints_info(capsys):
     expected = "Product('Продукт1', 'Описание продукта', 1200, 10)\n"
     assert out == expected
 
+
 def test_repr(product1):
     """Проверка repr для отладки"""
     assert repr(product1) == (
