@@ -56,3 +56,12 @@ class Category:
     @property
     def products_in_list(self):
         return self.__products
+
+    def middle_price(self) -> float:
+        """Метод расчета средней цены"""
+        sum_item = sum(cost.price for cost in self.__products)
+        try:
+            return sum_item / len(self.__products)
+
+        except ZeroDivisionError:
+            return 0.0

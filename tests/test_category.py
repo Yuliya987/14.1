@@ -83,3 +83,11 @@ def test_category_str(category_with_products):
 
 def test_category_str_empty(empty_category):
     assert str(empty_category) == "empty, количество продуктов: 0 шт."
+
+
+def test_middle_price(category_with_products):
+    assert category_with_products.middle_price() == 150.0
+
+
+def test_middle_price_empty_category(empty_category):
+    assert empty_category.middle_price() == 0.0

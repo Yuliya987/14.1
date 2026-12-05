@@ -43,15 +43,11 @@ def test_price_setter_negative_rejected(product1, capsys):
     assert "Цена не должна быть нулевая или отрицательная" in captured.out
 
 
-def test_product_str_with_zero_quantity():
-    product = Product(
-        name="Наушники",
-        description="Test Description",
-        price=5000.5,
-        quantity=0,
+def test_product_str(product1):
+    assert (
+        str(product1)
+        == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
     )
-    expected = "Наушники, 5000.5 руб. Остаток: 0 шт."
-    assert str(product) == expected
 
 
 def test_absolutely_new_product(test_product_data1, test_product_list1):
@@ -174,3 +170,16 @@ def test_price_zero(price_zero):
 def test_price_negative(price_negative):
     """Тест отрицательная цена"""
     assert "Цена не должна быть нулевая или отрицательная"
+
+
+def test_create_product_with_zero_quantity_raises():
+    with pytest.raises(ValueError) as exc_info:
+        Product("Тест", "Описание теста", 100.0, 0)
+    assert str(
+        exc_info.value
+    ) == "Товар с нулевым количеством не может быть добавлен"
+
+
+def test_create_product_with_negative_quantity_raises():
+    with pytest.raises(ValueError):
+        Product("Тест", "Описание теста", 100.0, -1)
